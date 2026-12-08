@@ -1,0 +1,31 @@
+[build]
+  publish = "site"
+  command = "python3 src/build.py"
+
+# gvlwithjosh.com (and www) -> primary domain
+[[redirects]]
+  from = "https://gvlwithjosh.com/*"
+  to = "https://greenvillewithjosh.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.gvlwithjosh.com/*"
+  to = "https://greenvillewithjosh.com/:splat"
+  status = 301
+  force = true
+
+# Old Sierra-style paths people may have bookmarked -> live search
+[[redirects]]
+  from = "/property-search/*"
+  to = "https://joshua.xsellupstate.com/property-search/:splat"
+  status = 302
+[[redirects]]
+  from = "/search"
+  to = "https://joshua.xsellupstate.com/property-search/results/"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
