@@ -1,0 +1,7 @@
+</main><footer><div class="wrap">
+<div><h3>Josh Taylor, Realtor®</h3><p>Greenville native. Full-time agent helping first-time buyers and sellers across the Upstate.</p>
+<p><a href="tel:+18647527547">(864) 752-7547</a><br><a href="mailto:Joshua@XSellUpstate.com">Joshua@XSellUpstate.com</a><br><a href="https://facebook.com/joshuataylorRE">Facebook</a></p></div>
+<div><h3>Homes</h3><ul><li><a href="<?php echo esc_url( gwj_search_url() ); ?>">Search all homes</a></li><li><a href="<?php echo esc_url( gwj_search_url() ); ?>">Map search</a></li><li><a href="<?php echo esc_url( home_url( '/#listings' ) ); ?>">Featured listings</a></li><li><a href="<?php echo esc_url( gwj_search_url() ); ?>">New-listing alerts</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Home value</a></li></ul></div>
+<div><h3>XSell Upstate</h3><p>Greg Taylor, Broker in Charge<br>490 Garlington Rd<br>Greenville, SC 29615</p><p><a href="https://joshua.xsellupstate.com/about/">Thinking about a real estate career? Join XSell</a></p></div>
+<div class="legal">© 2026 Josh Taylor, XSell Upstate. Listing data comes from MLS Internet Data Exchange programs and is deemed reliable but not guaranteed. Equal Housing Opportunity. · <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>">Privacy</a> · Photo: Liberty Bridge by Thomson200, CC0 · Site by <a href="https://amplifyyourbusiness.io">Amplify</a></div>
+</div></footer><a class="fab" href="tel:+18647527547">Call or text Josh</a><?php wp_footer(); ?></body></html>
