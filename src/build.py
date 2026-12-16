@@ -14,6 +14,8 @@ TOWNS = [("Greenville","greenville"),("Greer","greer"),("Simpsonville","simpsonv
  ("Piedmont","piedmont"),("Anderson","anderson"),("Spartanburg","spartanburg"),("Duncan","duncan"),
  ("Landrum","landrum"),("Clemson","clemson"),("Lake Keowee","lake-keowee"),("Lake Hartwell","lake-hartwell")]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
+GA_ID = "G-V0J2V6LMTB"  # Google Analytics 4 measurement ID (Josh's)
+GA = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>'
 
 TAGS = {"greenville":"downtown","greer":"commute small new","simpsonville":"new commute","mauldin":"downtown commute",
  "taylors":"downtown value","travelers-rest":"small outdoors downtown","fountain-inn":"small new","easley":"small value",
@@ -26,6 +28,7 @@ BLURB = {"greenville":"Downtown, Main Street, Falls Park","greer":"Small-town do
 
 def head(title, desc, path, solid=False):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{GA}
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="https://greenvillewithjosh.com{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://greenvillewithjosh.com/img/liberty-bridge.jpg">
 {FONTS}<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg">
@@ -155,6 +158,6 @@ about = head("About Josh Taylor | Greenville, SC Realtor", "Meet Josh Taylor, a 
 write("/about/", about)
 simple = lambda t, h, b: head(t + " | Greenville with Josh", t, h, True) + f'<div class="page-head"><div class="wrap">{b}</div></div><section></section>' + FOOT
 write("/thanks/", simple("Thanks", "/thanks/", f'<h1>Thanks. Your message is on its way.</h1><p>Josh will get back to you soon. Need him now? Call or text <a href="tel:{TEL}">{PHONE}</a>.</p><p><a class="btn btn-navy" href="{SEARCH_ALL}">Browse homes</a></p>'))
-write("/privacy/", simple("Privacy", "/privacy/", f'<h1>Privacy</h1><div class="prose"><p>When you send a message through this site, we collect the name, contact details and message you give us and use them only to reply to you about real estate. We do not sell your information. Home searches, saved searches and listing alerts run on XSell Upstate\'s property search site, which has its own <a href="{S}/privacy-policy/">privacy policy</a>. Questions? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'))
+write("/privacy/", simple("Privacy", "/privacy/", f'<h1>Privacy</h1><div class="prose"><p>When you send a message through this site, we collect the name, contact details and message you give us and use them only to reply to you about real estate. We do not sell your information. This site also uses Google Analytics, which uses cookies to show us how visitors find and use the site, like which pages get the most views. We use it only to make the site better. Home searches, saved searches and listing alerts run on XSell Upstate\'s property search site, which has its own <a href="{S}/privacy-policy/">privacy policy</a>. Questions? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'))
 write("/404", simple("Page not found", "/404", f'<h1>That page moved.</h1><p><a class="btn btn-navy" href="{SEARCH_ALL}">Search homes</a> &nbsp; <a class="link" href="/">Home</a></p>'))
 print("built")
