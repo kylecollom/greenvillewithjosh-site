@@ -15,7 +15,7 @@ TOWNS = [("Greenville","greenville"),("Greer","greer"),("Simpsonville","simpsonv
  ("Landrum","landrum"),("Clemson","clemson"),("Lake Keowee","lake-keowee"),("Lake Hartwell","lake-hartwell")]
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
 FACEBOOK = "https://facebook.com/joshuataylorRE"
-INSTAGRAM = "https://www.instagram.com/gvlwithjosh/"
+# TODO (Josh, Dec 16): add Instagram to the footer once his new Instagram handle is set.
 TIKTOK = "https://www.tiktok.com/@gvlwithjosh"
 GA_ID = "G-V0J2V6LMTB"  # Google Analytics 4 measurement ID (Josh's)
 GA = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>'
@@ -46,7 +46,7 @@ def head(title, desc, path, solid=False):
 
 FOOT = f"""</main><footer><div class="wrap">
 <div><h3>Josh Taylor, Realtor®</h3><p>Greenville native. Full-time agent helping first-time buyers and sellers across the Upstate.</p>
-<p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{FACEBOOK}">Facebook</a> · <a href="{INSTAGRAM}">Instagram</a> · <a href="{TIKTOK}">TikTok</a></p></div>
+<p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="{FACEBOOK}">Facebook</a> · <a href="{TIKTOK}">TikTok</a></p></div>
 <div><h3>Homes</h3><ul><li><a href="{SEARCH_ALL}">Search all homes</a></li><li><a href="{MAP}">Map search</a></li><li><a href="{S}/featured-listings/">Featured listings</a></li><li><a href="{TRACKER}">New-listing alerts</a></li><li><a href="{VALUE}">Home value</a></li></ul></div>
 <div><h3>XSell Upstate</h3><p>Greg Taylor, Broker in Charge<br>490 Garlington Rd<br>Greenville, SC 29615</p><p><a href="{S}/about/">Thinking about a real estate career? Join XSell</a></p></div>
 <div class="legal">© 2026 Josh Taylor, XSell Upstate. Home search is provided through XSell Upstate's IDX website. Listing data comes from MLS Internet Data Exchange programs and is deemed reliable but not guaranteed. Equal Housing Opportunity. · <a href="/privacy/">Privacy</a> · Photo: Liberty Bridge by Thomson200, CC0 · Site by <a href="https://amplifyyourbusiness.io">Amplify</a></div>
