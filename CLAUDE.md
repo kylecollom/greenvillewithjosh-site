@@ -4,7 +4,7 @@ This is the website for Josh Taylor, a Realtor with XSell Upstate in Greenville,
 
 ## Workflow (follow it every time)
 
-GitHub `main` is the only source of truth, and Netlify publishes `main` to the live site.
+GitHub `main` is the only source of truth, and Netlify publishes `main` to the live site at https://gvlwithjosh.netlify.app. Pull request previews are at `https://deploy-preview-<number>--gvlwithjosh.netlify.app`.
 
 1. **Start from the latest `main`.** Before any change, fetch and start your branch from `origin/main`. The other person may have merged changes since your last session. Never work from an old copy or a zip file.
 2. **Work on a branch**, never directly on `main`.
