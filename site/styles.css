@@ -24,8 +24,6 @@ p{margin:0 0 1em}a{color:var(--navy)}img{max-width:100%;display:block}
 .top.solid{background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .top .wrap{display:flex;align-items:center;gap:26px;height:74px}
 .name{color:inherit;text-decoration:none;line-height:1.1;margin-right:auto}.name b{font:500 1.45rem Newsreader,serif;display:block}.name span{font-size:.78rem;opacity:.8}
-/* TEST (Dec 16): pink logo to check that Josh's Claude changes reach GitHub. Remove before going live. */
-.top .name,.top.solid .name{color:#ff2d95}.top .name span{opacity:1}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{color:inherit;text-decoration:none;font-weight:500;font-size:.97rem;opacity:.92}nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .top .tel{white-space:nowrap}
 .menu{display:none;background:rgba(255,255,255,.15);color:inherit;border:1px solid currentColor;border-radius:10px;padding:6px 12px;font:inherit}
