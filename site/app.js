@@ -9,6 +9,8 @@ $('.menu')?.addEventListener('click',()=>{$('nav').classList.toggle('open');top.
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pane').forEach(p=>p.hidden=p.id!==b.dataset.pane)}));
 // reveal + count-up
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Temporary hero video: skip it for reduced motion or data saver, so the photo shows instead.
+{const v=document.querySelector('.hero-video');const save=navigator.connection&&navigator.connection.saveData;if(v&&(reduce||save)){v.pause();v.remove();}}
 const countUp=el=>{const end=+el.dataset.count,suf=el.dataset.suffix||'';if(reduce){el.textContent=end+suf;return}let t0;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);io.unobserve(e.target)}),{threshold:.15});
 $$('.reveal').forEach(el=>io.observe(el));

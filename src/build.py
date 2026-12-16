@@ -58,7 +58,10 @@ towns = "".join(f'<li><a href="{S}/{slug}/" data-tags="{TAGS[slug]}"><b>{t}</b><
 
 home = head("Josh Taylor | Greenville, SC Realtor | Greenville with Josh",
  "Josh Taylor is a Greenville, SC Realtor with XSell Upstate who helps first-time buyers and home sellers across the Upstate. Search homes, estimate a payment, or call (864) 752-7547.", "/") + f"""
-<div class="hero"><div class="wrap">
+<div class="hero">
+<!-- TEMPORARY: Angie's hero video, used with her permission as a placeholder. Replace with Josh's own footage. The Liberty Bridge photo shows on slow connections and with reduced motion. -->
+<video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/img/liberty-bridge.jpg" aria-hidden="true"><source src="/img/hero-temp-video.mp4" type="video/mp4"></video>
+<div class="wrap">
 <div class="hero-copy">
 <h1>Greenville is home.<br>Let's find yours.</h1>
 <p>I'm Josh Taylor. I grew up here, I sell homes here, and I'll walk you through every step in plain language.</p>
