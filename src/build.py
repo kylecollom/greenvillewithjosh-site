@@ -1,5 +1,5 @@
 """Builds the Greenville with Josh static site into ../site."""
-import os
+import json, os
 OUT = os.path.join(os.path.dirname(__file__), "..", "site")
 S = "https://joshua.xsellupstate.com"   # Josh's Sierra Interactive site (IDX + CRM)
 PHONE, TEL = "(864) 752-7547", "+18647527547"
@@ -26,13 +26,26 @@ BLURB = {"greenville":"Downtown, Main Street, Falls Park","greer":"Small-town do
  "easley":"Small town, more space","piedmont":"Quiet, between cities","anderson":"Near Lake Hartwell","spartanburg":"Its own downtown, on I-85",
  "duncan":"I-85 commute, new builds","landrum":"Foothills small town","clemson":"College town by the lake","lake-keowee":"Lake life","lake-hartwell":"Lake life"}
 
+# Structured data for Google and AI assistants. Areas come from Josh's own service-area list.
+AREAS = ["Greenville","Greer","Taylors","Travelers Rest","Mauldin","Simpsonville","Fountain Inn","Easley",
+ "Anderson","Spartanburg","Clemson","Seneca","Walhalla","Salem","Keowee Key"]
+SAME_AS = ["https://facebook.com/joshuataylorRE","https://www.tiktok.com/@gvlwithjosh"]  # add Instagram once Josh's new handle is set
+AGENT_LD = json.dumps({"@context":"https://schema.org","@type":"RealEstateAgent","name":"Josh Taylor",
+ "alternateName":"Greenville with Josh","slogan":"Real Estate Made Clear.","telephone":PHONE,"email":EMAIL,
+ "url":"https://greenvillewithjosh.com","image":"https://greenvillewithjosh.com"+HEADSHOT,
+ "parentOrganization":{"@type":"RealEstateAgent","name":"XSell Upstate"},
+ "address":{"@type":"PostalAddress","streetAddress":"490 Garlington Rd","addressLocality":"Greenville","addressRegion":"SC","postalCode":"29615"},
+ "areaServed":[{"@type":"City","name":a+", SC"} for a in AREAS]+[{"@type":"Place","name":"Lake Keowee and Lake Jocassee area, SC"}],
+ "knowsAbout":["First-time home buyers","Home selling","New construction","Real estate investment properties"],
+ "sameAs":SAME_AS})
+
 def head(title, desc, path, solid=False):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {GA}
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="https://greenvillewithjosh.com{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://greenvillewithjosh.com/img/liberty-bridge.jpg">
 {FONTS}<link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Josh Taylor","telephone":"{PHONE}","email":"{EMAIL}","url":"https://greenvillewithjosh.com","image":"https://greenvillewithjosh.com{HEADSHOT}","parentOrganization":{{"@type":"RealEstateAgent","name":"XSell Upstate"}},"address":{{"@type":"PostalAddress","streetAddress":"490 Garlington Rd","addressLocality":"Greenville","addressRegion":"SC","postalCode":"29615"}}}}</script>
+<script type="application/ld+json">{AGENT_LD}</script>
 </head><body{' data-solid="1"' if solid else ''}><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="name" href="/"><b>Josh Taylor</b><span>Greenville with Josh · XSell Upstate</span></a>
@@ -56,10 +69,29 @@ def write(path, body):
 town_opts = "".join(f'<option value="{S}/{slug}/">{t}</option>' for t, slug in TOWNS)
 towns = "".join(f'<li><a href="{S}/{slug}/" data-tags="{TAGS[slug]}"><b>{t}</b><span>{BLURB[slug]}</span></a></li>' for t, slug in TOWNS)
 
+FAQS = [
+ ('How much do I need for a down payment in South Carolina?',
+  'Less than most people think. Many first-time buyers put down 3 to 5%, and some loans need nothing down. SC Housing and other programs offer down payment help to buyers who qualify. Josh will walk you through which ones fit before you start looking.'),
+ ('Should I get pre-approved before I look at homes?',
+  "Yes. A pre-approval tells you your real budget and shows sellers you're serious. In a multiple-offer situation it can be the difference. Josh can connect you with local lenders he trusts."),
+ ('What is the 4% property tax rate?',
+  "In South Carolina, the home you live in is taxed at a 4% assessment ratio instead of 6%. It doesn't happen on its own, so you have to apply with the county after you close. Josh reminds every buyer to file."),
+ ("I'm buying new construction. Do I still need an inspection?",
+  "Yes, and ideally two. Inspect before closing, then schedule a second inspection before your builder's 12-month warranty ends so anything that shows up gets fixed on their dime."),
+ ('How much does it cost to work with Josh as a buyer?',
+  'Buyer agent pay is now agreed to in writing before you tour homes. In many deals the seller still covers some or all of it. Josh will explain the agreement in plain language before you sign anything.'),
+ ("What's my home worth?",
+  'It depends on recent sales right around you, not a national estimate. Request a free market analysis and Josh will put one together for your address.'),
+]
+faq_html = "".join(f'<details class="qa"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQS)
+FAQ_LD = json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in FAQS]})
+
 home = head("Josh Taylor | Greenville, SC Realtor | Greenville with Josh",
  "Josh Taylor is a Greenville, SC Realtor with XSell Upstate who helps first-time buyers and home sellers across the Upstate. Search homes, estimate a payment, or call (864) 752-7547.", "/") + f"""
 <div class="hero"><div class="wrap">
 <div class="hero-copy">
+<span class="kicker" style="background:rgba(9,181,38,.18);color:#8ff09f">Real Estate Made Clear.</span>
 <h1>Greenville is home.<br>Let's find yours.</h1>
 <p>I'm Josh Taylor. I grew up here, I sell homes here, and I'll walk you through every step in plain language.</p>
 <div class="agent"><img src="{HEADSHOT}" alt=""><div><b>Josh Taylor, Realtor®</b><span>XSell Upstate · <a href="tel:{TEL}">{PHONE}</a></span></div></div>
@@ -87,8 +119,9 @@ home = head("Josh Taylor | Greenville, SC Realtor | Greenville with Josh",
 </div></div></section>
 
 <section style="padding-top:0"><div class="wrap duo">
-<article class="panel reveal" id="buying"><span class="kicker">Buying</span><h2>Your first home, without the guesswork</h2>
-<ul><li>A clear budget, plus the SC down payment assistance programs you may qualify for</li><li>Trusted Greenville contractors when something needs fixing</li><li>Builder relationships that help on new construction</li><li>After closing, a reminder to file for SC's 4% owner-occupied tax rate</li></ul>
+<article class="panel reveal" id="buying"><span class="kicker">Buying</span><h2>Your first home, or your next one</h2>
+<p>First-time buyers are my specialty. I also help move-up buyers, families relocating to the Upstate and investors.</p>
+<ul><li>A clear budget, plus the SC down payment assistance programs you may qualify for</li><li>Moving up? Help planning your sale and your purchase together</li><li>Relocating? A local's guide to the towns and neighborhoods that fit you</li><li>Investing? Help finding and weighing rental and investment properties</li><li>Builder relationships that help on new construction</li><li>Trusted Greenville contractors when something needs fixing</li><li>After closing, a reminder to file for SC's 4% owner-occupied tax rate</li></ul>
 <div class="acts"><a class="btn btn-navy" href="{SEARCH_ALL}">Search homes</a><a class="link" href="{S}/featured-listings/">See our team's listings</a></div></article>
 <article class="panel reveal" id="selling"><span class="kicker">Selling</span><h2>Get seen, and get to closing</h2>
 <ul><li>Hand-picked photographers and videographers</li><li>Zillow Showcase and other tools that keep your home in front of buyers</li><li>I talk with every buyer's agent and lender before advising you on an offer</li><li>A Best of Zillow team behind every sale</li></ul>
@@ -126,7 +159,8 @@ home = head("Josh Taylor | Greenville, SC Realtor | Greenville with Josh",
 <p class="count" aria-live="polite"></p>
 <ul class="towns">{towns}</ul></div></section>
 
-<section id="faq" style="padding-top:0"><div class="wrap faq reveal"><div><span class="kicker">First-time buyers</span><h2>Questions I hear every week</h2><p style="color:var(--soft)">Short answers to get you started. For your situation, call or text and ask.</p><a class="btn btn-navy" href="tel:{TEL}">Ask Josh</a></div><div><details class="qa"><summary>How much do I need for a down payment in South Carolina?</summary><p>Less than most people think. Many first-time buyers put down 3 to 5%, and some loans need nothing down. SC Housing and other programs offer down payment help to buyers who qualify. Josh will walk you through which ones fit before you start looking.</p></details><details class="qa"><summary>Should I get pre-approved before I look at homes?</summary><p>Yes. A pre-approval tells you your real budget and shows sellers you're serious. In a multiple-offer situation it can be the difference. Josh can connect you with local lenders he trusts.</p></details><details class="qa"><summary>What is the 4% property tax rate?</summary><p>In South Carolina, the home you live in is taxed at a 4% assessment ratio instead of 6%. It doesn't happen on its own, so you have to apply with the county after you close. Josh reminds every buyer to file.</p></details><details class="qa"><summary>I'm buying new construction. Do I still need an inspection?</summary><p>Yes, and ideally two. Inspect before closing, then schedule a second inspection before your builder's 12-month warranty ends so anything that shows up gets fixed on their dime.</p></details><details class="qa"><summary>How much does it cost to work with Josh as a buyer?</summary><p>Buyer agent pay is now agreed to in writing before you tour homes. In many deals the seller still covers some or all of it. Josh will explain the agreement in plain language before you sign anything.</p></details><details class="qa"><summary>What's my home worth?</summary><p>It depends on recent sales right around you, not a national estimate. Request a free market analysis and Josh will put one together for your address.</p></details></div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap faq reveal"><div><span class="kicker">First-time buyers</span><h2>Questions I hear every week</h2><p style="color:var(--soft)">Short answers to get you started. For your situation, call or text and ask.</p><a class="btn btn-navy" href="tel:{TEL}">Ask Josh</a></div><div>{faq_html}</div></div></section>
+<script type="application/ld+json">{FAQ_LD}</script>
 
 <section id="contact" style="padding-top:0"><div class="wrap"><div class="contact reveal">
 <div class="direct"><span class="kicker">Get in touch</span><h2>Buying your first home, or ready to sell?</h2><p style="color:var(--soft)">Call or text anytime. Josh answers nights and weekends too.</p>
@@ -144,7 +178,7 @@ home = head("Josh Taylor | Greenville, SC Realtor | Greenville with Josh",
 write("/", home)
 
 about = head("About Josh Taylor | Greenville, SC Realtor", "Meet Josh Taylor, a Greenville native and full-time Realtor with XSell Upstate.", "/about/", True) + f"""
-<div class="page-head"><div class="wrap"><h1>Josh Taylor</h1><p>Greenville, SC Realtor with XSell Upstate. I work mostly with first-time buyers and home sellers.</p></div></div>
+<div class="page-head"><div class="wrap"><h1>Josh Taylor</h1><p>Greenville, SC Realtor with XSell Upstate. I work mostly with first-time buyers and home sellers, and I help move-up buyers, people relocating and investors too. Real Estate Made Clear.</p></div></div>
 <section><div class="wrap intro"><div class="portrait"><img src="{HEADSHOT}" alt="Josh Taylor"></div>
 <div class="prose">
 <p>I grew up in Greenville, so this city and the towns around it aren't just my market. They're home. I've been a full-time agent for more than five years and have helped over 50 South Carolina families buy and sell homes.</p>
@@ -160,4 +194,12 @@ simple = lambda t, h, b: head(t + " | Greenville with Josh", t, h, True) + f'<di
 write("/thanks/", simple("Thanks", "/thanks/", f'<h1>Thanks. Your message is on its way.</h1><p>Josh will get back to you soon. Need him now? Call or text <a href="tel:{TEL}">{PHONE}</a>.</p><p><a class="btn btn-navy" href="{SEARCH_ALL}">Browse homes</a></p>'))
 write("/privacy/", simple("Privacy", "/privacy/", f'<h1>Privacy</h1><div class="prose"><p>When you send a message through this site, we collect the name, contact details and message you give us and use them only to reply to you about real estate. We do not sell your information. This site also uses Google Analytics, which uses cookies to show us how visitors find and use the site, like which pages get the most views. We use it only to make the site better. Home searches, saved searches and listing alerts run on XSell Upstate\'s property search site, which has its own <a href="{S}/privacy-policy/">privacy policy</a>. Questions? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>'))
 write("/404", simple("Page not found", "/404", f'<h1>That page moved.</h1><p><a class="btn btn-navy" href="{SEARCH_ALL}">Search homes</a> &nbsp; <a class="link" href="/">Home</a></p>'))
+# Sitemap and robots.txt, so search engines and AI assistants can find every page
+PAGES = ["/", "/about/", "/privacy/"]
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+ + "".join(f"<url><loc>https://greenvillewithjosh.com{u}</loc></url>\n" for u in PAGES) + "</urlset>\n")
+open(os.path.join(OUT, "robots.txt"), "w").write("# Search engines and AI assistants are welcome to read this site.\n"
+ + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Google-Extended","Applebot-Extended","Bingbot","Googlebot"])
+ + "User-agent: *\nAllow: /\nDisallow: /thanks/\n\nSitemap: https://greenvillewithjosh.com/sitemap.xml\n")
+
 print("built")
