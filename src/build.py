@@ -120,6 +120,15 @@ home = head("Josh Taylor | Greenville, SC Realtor | Greenville with Josh",
 <article class="story"><div class="q">“</div><h3>A tax refund nobody expected</h3><p>While selling, one family learned they'd been overpaying property taxes for years. We won back tens of thousands.</p></article>
 </div></div></section>
 
+<!-- AI home search helper (test). Answers come from netlify/functions/ask-josh-ai.mjs. Remove this section to turn it off. -->
+<section id="ask" style="padding-top:0"><div class="wrap"><div class="askbox reveal">
+<div><span class="kicker">AI helper</span><h2>Ask about Upstate homes</h2><p>Ask a question in your own words and get a quick answer from public information on the web, with links to the sources. Then call or text Josh for the real answer for your situation.</p></div>
+<form class="ask-form" id="askForm" autocomplete="off"><label class="hp">Leave this empty<input name="website" tabindex="-1"></label><input type="text" name="question" maxlength="400" placeholder="For example: 3-bedroom homes under $300,000 in Greer" aria-label="Your question about Upstate homes"><button class="btn btn-navy" type="submit">Ask</button></form>
+<div class="ask-egs"><button type="button" class="ask-eg">What do homes cost in Simpsonville right now?</button><button type="button" class="ask-eg">Homes near the Swamp Rabbit Trail in Travelers Rest</button><button type="button" class="ask-eg">How does SC down payment help work?</button></div>
+<div class="ask-out" id="askOut" aria-live="polite" hidden><p class="ans"></p><div class="srcs" hidden><h3>Sources</h3><ol></ol></div><div class="acts"><a class="btn btn-green" href="tel:{TEL}">Call or text Josh</a><a class="link" href="{SEARCH_ALL}">Search all homes</a></div></div>
+<p class="fine" style="margin:0">AI answers can be wrong or out of date, so check the details with Josh. Homes it mentions come from public listing sites, and their listing information belongs to each listing broker. Your question is sent to an AI service (Anthropic) to answer, and this site doesn't save it.</p>
+</div></div></section><link rel="stylesheet" href="/ai-search.css"><script src="/ai-search.js" defer></script>
+
 <section id="areas" style="padding-top:0"><div class="wrap reveal"><span class="kicker">Town finder</span><h2>Not sure where to look? Start with what matters.</h2>
 <p style="color:var(--soft);max-width:40em;margin:0">Pick one or more and the towns that fit will light up. It's a general guide, so ask Josh about specific neighborhoods.</p>
 <div class="chips"><button class="chip" aria-pressed="false" data-tag="downtown">Near downtown Greenville</button><button class="chip" aria-pressed="false" data-tag="small">Small-town feel</button><button class="chip" aria-pressed="false" data-tag="lake">Lake life</button><button class="chip" aria-pressed="false" data-tag="outdoors">Trails and outdoors</button><button class="chip" aria-pressed="false" data-tag="new">New construction</button><button class="chip" aria-pressed="false" data-tag="value">More house for the money</button><button class="chip" aria-pressed="false" data-tag="commute">Easy I-85 commute</button></div>
