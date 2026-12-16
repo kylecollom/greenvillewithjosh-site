@@ -1,5 +1,7 @@
 # Greenville with Josh
 
+Editing with Claude? Read `CLAUDE.md` first. It covers the workflow (always start from the latest `main`, use a branch and a PR, check the Netlify preview, then merge), where content lives, and the design rules.
+
 Static site for Josh Taylor (Realtor, XSell Upstate) at greenvillewithjosh.com. Built by Amplify.
 
 - `src/build.py` generates every page into `site/` (run `python3 src/build.py`).
