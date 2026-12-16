@@ -1,0 +1,9 @@
+{
+  "name": "greenvillewithjosh-site",
+  "private": true,
+  "description": "Only used by the Netlify Function for the AI home search helper (netlify/functions).",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@netlify/blobs": "^11.1.13"
+  }
+}
